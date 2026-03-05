@@ -1,45 +1,34 @@
 # EmployeePayRollApp
 
- UC5: Employee Dashboard
+UC6: Input Validation
 
- Overview
-UC5 introduces the **Employee Dashboard** — a central hub that authenticated employees see after login. 
+Overview
+
+UC6 introduces **robust input validation** for the Employee Payroll App. 
  
-Instead of a simple menu, the dashboard **loads recent data, processes metrics, and displays insights** such as:
-- Dashboard type (Employee vs Manager)
-- Recent payslips (Top 3 months)
-- Year-to-date (YTD) earnings
-
-This use case demonstrates **data aggregation, role-based display, and metric calculation**.
+The goal is to ensure that all user inputs (Employee ID, Email, Phone Number, Password) 
+follow strict rules before registration or login can proceed.
+  
+This use case demonstrates **RegEx validation, error handling, and secure input checks**.
 
 
 
+ Classes
 
----
+ `ValidationService`
 
-
-
- `DashboardService`
-- Responsible for **loading and displaying dashboard metrics**.
-
-- Holds simulated recent payslip data (`Map<String, Double>`).
-
-- Displays:
-  - Employee welcome message
-  - Dashboard type (based on role)
-  - Top 3 recent payslips
-  - Year-to-date earnings
-
-`UseCase5DashboardApp`
-- Runner class for UC5.
-- Accepts employee details and role from user input.
-- Creates an `Employee` object (from UC1).
-- Calls `DashboardService.showDashboard()` to display metrics.
+- Provides **RegEx-based validation methods**:
+  - `validateEmployeeId()` → must match format `EMP-XXXX` (e.g., EMP-0001).
+  - `validateEmail()` → must be a valid email format.
+  - `validatePhone()` → must be a 10-digit number starting with 6–9.
+  - `validatePassword()` → must be at least 8 characters, include uppercase, lowercase, digit, and special character.
 
 
+- `UseCase6InputValidationApp`
 
-
-
-
+- Runner class for UC6.
+- Accepts user inputs from console.
+- Calls `ValidationService` methods to validate each input.
+- Displays ✅ success message if all inputs are valid, or ❌ error messages with reasons if invalid.
 
 
