@@ -1,18 +1,21 @@
 # EmployeePayRollApp
 
-UC2: Employee Authentication & Login
 
- Overview
+UC3: Payslip Generation
+
+Overview
+
 This module is part of the **Employee Payroll App** project.  
-UC2 demonstrates how to implement **secure authentication and login** using **Object-Oriented Programming (OOP)** concepts such as:
-- **Inheritance & Polymorphism** (User → RegularEmployee, Manager)
-- **Abstract classes** with abstract methods
-- **Method overriding** for role-specific authentication
-- **Password hashing** (demo implementation)
-- **Session management** with timeout
-- **Centralized authentication service**
+UC3 demonstrates how to implement **Payslip Generation** using *
+*Object-Oriented Programming (OOP)** concepts such as:
 
-The goal is to securely authenticate employees and grant role-based dashboard access.
+- **Aggregation** (Payslip HAS an Employee)
+- **Composition** (Payslip HAS SalaryComponents)
+- **Service classes** for business logic separation
+- **Encapsulation** of salary details
+- **Formatted output** for employee payslip
+
+The goal is to calculate salary components (earnings and deductions) and generate a monthly payslip for an employee.
 
 
 
@@ -21,39 +24,33 @@ The goal is to securely authenticate employees and grant role-based dashboard ac
 
  Classes
 
-`PasswordUtil`
-- Utility class for password hashing.
-- Converts plain-text passwords into hashed values (demo implementation).
+`SalaryComponents`
+- Represents salary breakdown:
+  - Basic Salary
+  - HRA
+  - DA
+  - Allowances
+  - PF (deduction)
+  - Tax (deduction)
+  - Net Pay (final salary after deductions)
 
- `User` (Abstract Class)
-- Base class for all user types.
-- Stores common fields: `username`, `passwordHash`, `role`.
-- Declares abstract method `authenticate()` to enforce role-specific logic.
+`Payslip`
+- Aggregates `Employee` and composes `SalaryComponents`.
+- Provides a formatted `toString()` method to display the payslip.
 
- `RegularEmployee`
-- Subclass of `User`.
-- Implements `authenticate()` for employee login.
+ `PayrollService`
+- Contains salary calculation logic:
+  - PF = 12% of Basic Salary
+  - Tax = 10% of Gross Salary
+  - Net Pay = Gross – (PF + Tax)
+- Returns a `Payslip` object.
 
- `Manager`
-- Subclass of `User`.
-- Implements `authenticate()` for manager login.
+`UseCase3PayslipApp`
+- Main runner class for UC3.
+- Accepts employee details and salary components from user input.
+- Calls `PayrollService` to generate payslip.
+- Prints the formatted payslip to console.
 
- `Session`
-- Represents a login session with timeout.
-- Provides `isExpired()` to check validity.
-
-`AuthenticationService`
-- Centralized service for login flow.
-- Stores users in a `Map`.
-- Handles credential validation, session creation, and dashboard display.
-
- `UseCase2LoginApp`
-- Main runner class for UC2.
-- Coordinates login flow:
-  - Accepts credentials
-  - Validates using polymorphism
-  - Creates session
-  - Displays role-based dashboard
 
 
 
