@@ -5,10 +5,13 @@ import com.payroll.employeeRegistration.Employee;
 /**
  * PayrollService contains salary calculation logic.
  * Keeps business rules separate from main().
+ * 
  */
-public class PayrollService {
+public class PayrollService 
+{
     public Payslip generatePayslip(Employee employee, String month,
-                                   double basic, double hra, double da, double allowances) {
+                                   double basic, double hra, double da, double allowances) 
+    {
         SalaryComponents sc = new SalaryComponents(basic, hra, da, allowances);
 
         double gross = basic + hra + da + allowances;

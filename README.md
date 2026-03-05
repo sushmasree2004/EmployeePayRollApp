@@ -1,53 +1,43 @@
 # EmployeePayRollApp
 
- UC4: Payslip Print / Download
+ UC5: Employee Dashboard
 
-Overview
+ Overview
+UC5 introduces the **Employee Dashboard** — a central hub that authenticated employees see after login. 
+ 
+Instead of a simple menu, the dashboard **loads recent data, processes metrics, and displays insights** such as:
+- Dashboard type (Employee vs Manager)
+- Recent payslips (Top 3 months)
+- Year-to-date (YTD) earnings
 
-This module extends UC3 (Payslip Generation) by adding functionality to:
-Clone and verify payslip copies (immutability demo).
-Download payslip as `.txt` and `.pdf` files.
-Print payslip to console after saving.
-Secure downloads using a time‑bound `DownloadToken`.
-
-It demonstrates encapsulation, cloning, file handling, and verification in Java.
-
-
+This use case demonstrates **data aggregation, role-based display, and metric calculation**.
 
 
 
- Classes
 
- `SalaryComponents`
-- Encapsulates salary breakdown (basic, HRA, DA, allowances, PF, tax, net pay).
-- Provides **getters and setters** for controlled access.
+---
 
-`Payslip`
-- Aggregates `Employee` and composes `SalaryComponents`.
-- Implements `Cloneable` to duplicate payslips.
-- Provides formatted `toString()` for display.
 
- `PayrollService`
-- Contains salary calculation logic:
-  - PF = 12% of Basic Salary
-  - Tax = 10% of Gross Salary
-  - Net Pay = Gross – (PF + Tax)
 
-`FileService`
-- Saves payslip data into `.txt` and `.pdf` files.
-- Uses `FileWriter` for persistence.
+ `DashboardService`
+- Responsible for **loading and displaying dashboard metrics**.
 
- `DownloadToken`
-- Simulates expiry logic (valid for 1 minute).
-- Ensures secure, time‑bound downloads.
+- Holds simulated recent payslip data (`Map<String, Double>`).
 
-`UseCase4PayslipDownloadApp`
-- Runner class for UC4.
-- Generates payslip (UC3 logic).
-- Prints original payslip.
-- Clones and verifies equality.
-- Saves payslip to files.
-- Prints payslip again after download.
+- Displays:
+  - Employee welcome message
+  - Dashboard type (based on role)
+  - Top 3 recent payslips
+  - Year-to-date earnings
+
+`UseCase5DashboardApp`
+- Runner class for UC5.
+- Accepts employee details and role from user input.
+- Creates an `Employee` object (from UC1).
+- Calls `DashboardService.showDashboard()` to display metrics.
+
+
+
 
 
 
