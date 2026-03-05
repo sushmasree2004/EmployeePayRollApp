@@ -1,34 +1,55 @@
 # EmployeePayRollApp
 
-UC6: Input Validation
+ Overview
+The **Employee Payroll App** is a modular Java application built to simulate payroll operations in an enterprise environment.  
+It demonstrates **object-oriented programming concepts** (encapsulation, composition, aggregation, cloning), **file handling**, **role-based dashboards**, and **input validation**.  
 
-Overview
-
-UC6 introduces **robust input validation** for the Employee Payroll App. 
- 
-The goal is to ensure that all user inputs (Employee ID, Email, Phone Number, Password) 
-follow strict rules before registration or login can proceed.
-  
-This use case demonstrates **RegEx validation, error handling, and secure input checks**.
+Each functionality is implemented as a **Use Case (UC)** with its own runner class in the `com.payroll.main` package, while supporting services are organized into dedicated packages.
 
 
 
- Classes
+ Use Cases
 
- `ValidationService`
+ UC1: Employee Registration
 
-- Provides **RegEx-based validation methods**:
-  - `validateEmployeeId()` → must match format `EMP-XXXX` (e.g., EMP-0001).
-  - `validateEmail()` → must be a valid email format.
-  - `validatePhone()` → must be a 10-digit number starting with 6–9.
-  - `validatePassword()` → must be at least 8 characters, include uppercase, lowercase, digit, and special character.
+- Registers a new employee with ID, name, email, phone, and user account.
+- Demonstrates **encapsulation** and **object creation**.
 
+ UC2: Employee Login
 
-- `UseCase6InputValidationApp`
+- Authenticates employees using `UserAccount`.
+- Validates credentials before granting access.
 
-- Runner class for UC6.
-- Accepts user inputs from console.
-- Calls `ValidationService` methods to validate each input.
-- Displays ✅ success message if all inputs are valid, or ❌ error messages with reasons if invalid.
+ UC3: Payslip Generation
+
+- Calculates salary components (Basic, HRA, DA, Allowances).
+- Applies deductions (PF, Tax).
+- Produces a monthly payslip.
+
+ UC4: Payslip Print / Download
+
+- Extends UC3 by adding:
+  - Payslip cloning and verification.
+  - Download as `.txt` and `.pdf`.
+  - Printed payslip output.
+- Demonstrates **file handling** and **immutability**.
+
+UC5: Employee Dashboard
+
+- Displays employee dashboard after login.
+- Shows:
+  - Dashboard type (Employee vs Manager).
+  - Recent payslips (Top 3).
+  - Year-to-date earnings.
+- Demonstrates **role-based display** and **data aggregation**.
+
+ UC6: Input Validation
+
+- Validates user inputs using **RegEx**:
+  - Employee ID → format `EMP-XXXX`
+  - Email → valid email format
+  - Phone → 10 digits starting with 6–9
+  - Password → strong password rules
+- Ensures **data integrity** and **security** before registration/login.
 
 
