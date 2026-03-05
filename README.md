@@ -1,48 +1,59 @@
 # EmployeePayRollApp
 
-# UC1: Employee Registration
+UC2: Employee Authentication & Login
 
-Overview
-
+ Overview
 This module is part of the **Employee Payroll App** project.  
+UC2 demonstrates how to implement **secure authentication and login** using **Object-Oriented Programming (OOP)** concepts such as:
+- **Inheritance & Polymorphism** (User → RegularEmployee, Manager)
+- **Abstract classes** with abstract methods
+- **Method overriding** for role-specific authentication
+- **Password hashing** (demo implementation)
+- **Session management** with timeout
+- **Centralized authentication service**
 
-UC1 demonstrates how to implement **Employee Registration** 
-using **Object-Oriented Programming (OOP)** concepts such as:
-
-- **Encapsulation** (private fields, getters/setters)
-- **Constructor overloading**
-- **Composition** (Employee HAS-A UserAccount)
-- **Custom Exceptions** for validation
-- **Persistence** (saving employee data into a file)
-
-The goal is to register a new employee with validated personal details and store them securely.
+The goal is to securely authenticate employees and grant role-based dashboard access.
 
 
 
+
+---
 
  Classes
 
- `ValidationException`
-- Custom exception to handle invalid input.
-- Prevents abrupt program termination by showing meaningful error messages.
+`PasswordUtil`
+- Utility class for password hashing.
+- Converts plain-text passwords into hashed values (demo implementation).
 
-`Validator`
-- Contains reusable validation logic for:
-  - Email format
-  - Phone number format (Indian numbers: starts with 6–9, 10 digits)
-  - Employee ID format (`EMP-XXXX`)
+ `User` (Abstract Class)
+- Base class for all user types.
+- Stores common fields: `username`, `passwordHash`, `role`.
+- Declares abstract method `authenticate()` to enforce role-specific logic.
 
-`UserAccount`
-- Represents login credentials for an employee.
-- Demonstrates **composition**: Employee HAS-A UserAccount.
+ `RegularEmployee`
+- Subclass of `User`.
+- Implements `authenticate()` for employee login.
 
- `Employee`
-- Encapsulates employee details (ID, name, email, phone).
-- Provides `toString()` for formatted output.
-- Includes `persist()` method to save employee data into `employee_data.txt`.
+ `Manager`
+- Subclass of `User`.
+- Implements `authenticate()` for manager login.
 
- `EmployeeRegistrationApp`
-- Main runner class for UC1.
-- Handles user input, validation, object creation, persistence, and confirmation output.
+ `Session`
+- Represents a login session with timeout.
+- Provides `isExpired()` to check validity.
+
+`AuthenticationService`
+- Centralized service for login flow.
+- Stores users in a `Map`.
+- Handles credential validation, session creation, and dashboard display.
+
+ `UseCase2LoginApp`
+- Main runner class for UC2.
+- Coordinates login flow:
+  - Accepts credentials
+  - Validates using polymorphism
+  - Creates session
+  - Displays role-based dashboard
+
 
 
