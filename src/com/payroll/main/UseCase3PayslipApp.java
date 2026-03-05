@@ -11,7 +11,7 @@ import com.payroll.employeeRegistration.UserAccount;
 import java.util.Scanner;
 
 /**
- * Main runner class for UC3: Payslip Generation.
+ * Main runner class for UC3: Pay slip Generation.
  */
 
 public class UseCase3PayslipApp 
